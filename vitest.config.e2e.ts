@@ -6,5 +6,9 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    env: {
+      DB_DIALECT: 'sqlite',
+      TEST_DB_DATABASE: ':memory:',
+    }
   },
 });

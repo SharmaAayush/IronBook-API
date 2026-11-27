@@ -3,13 +3,19 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { sqliteTestConfig } from './typeorm-sqlite.config.js';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+      imports: [
+        AppModule,
+        // Override the PostgreSQL connection with SQLite for tests
+        TypeOrmModule.forRoot(sqliteTestConfig),
+      ],
     }).compile();
 
     app = moduleFixture.createNestApplication();
