@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from "@nestjs/typeorm";
+import { Exercise } from "./entities/exercise.entity.js";
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { TypeOrmModule, TypeOrmModuleOptions } from "@nestjs/typeorm";
             database: config.get<string>('TEST_DB_DATABASE') ?? ':memory:',
             synchronize: true,
             logging: false,
+            entities: [Exercise],
           };
         }
 
@@ -29,9 +31,11 @@ import { TypeOrmModule, TypeOrmModuleOptions } from "@nestjs/typeorm";
           database: config.get<string>('DB_DATABASE'),
           synchronize: false,
           logging: false,
+          entities: [Exercise],
         };
       },
     }),
+    TypeOrmModule.forFeature([Exercise]),
   ],
   exports: [TypeOrmModule],
 })
