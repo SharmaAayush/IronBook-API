@@ -2,6 +2,18 @@ import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from "@nestjs/typeorm";
 import { Exercise } from "./entities/exercise.entity.js";
+import { ExercisePrimaryMuscle } from "./entities/exercise-primary-muscle.entity.js";
+import { ExerciseSecondaryMuscle } from "./entities/exercise-secondary-muscle.entity.js";
+import { ExerciseInstruction } from "./entities/exercise-instruction.entity.js";
+import { ExerciseImage } from "./entities/exercise-image.entity.js";
+
+const EXERCISE_ENTITIES = [
+  Exercise,
+  ExercisePrimaryMuscle,
+  ExerciseSecondaryMuscle,
+  ExerciseInstruction,
+  ExerciseImage,
+];
 
 @Module({
   imports: [
@@ -18,7 +30,7 @@ import { Exercise } from "./entities/exercise.entity.js";
             database: config.get<string>('TEST_DB_DATABASE') ?? ':memory:',
             synchronize: true,
             logging: false,
-            entities: [Exercise],
+            entities: EXERCISE_ENTITIES,
           };
         }
 
@@ -31,7 +43,7 @@ import { Exercise } from "./entities/exercise.entity.js";
           database: config.get<string>('DB_DATABASE'),
           synchronize: false,
           logging: false,
-          entities: [Exercise],
+          entities: EXERCISE_ENTITIES,
         };
       },
     }),

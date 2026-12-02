@@ -2,7 +2,12 @@ import {
   Entity,
   PrimaryColumn,
   Column,
+  OneToMany,
 } from "typeorm";
+import { ExercisePrimaryMuscle } from "./exercise-primary-muscle.entity.js";
+import { ExerciseSecondaryMuscle } from "./exercise-secondary-muscle.entity.js";
+import { ExerciseInstruction } from "./exercise-instruction.entity.js";
+import { ExerciseImage } from "./exercise-image.entity.js";
 
 @Entity("exercises")
 export class Exercise {
@@ -24,42 +29,34 @@ export class Exercise {
   @Column({ type: "varchar", nullable: true })
   equipment: string | null;
 
-  @Column({
-    type: "text",
-    transformer: {
-      from: (value: string) => (value ? value.split(",") : []),
-      to: (value: string[]) => value.join(","),
-    },
-  })
-  primaryMuscles: string[];
+  @OneToMany(
+    () => ExercisePrimaryMuscle,
+    (primaryMuscle) => primaryMuscle.exerciseId,
+    { cascade: true },
+  )
+  primaryMuscles: ExercisePrimaryMuscle[];
 
-  @Column({
-    type: "text",
-    transformer: {
-      from: (value: string) => (value ? value.split(",") : []),
-      to: (value: string[]) => value.join(","),
-    },
-  })
-  secondaryMuscles: string[];
+  @OneToMany(
+    () => ExerciseSecondaryMuscle,
+    (secondaryMuscle) => secondaryMuscle.exerciseId,
+    { cascade: true },
+  )
+  secondaryMuscles: ExerciseSecondaryMuscle[];
 
-  @Column({
-    type: "text",
-    transformer: {
-      from: (value: string) => (value ? value.split(",") : []),
-      to: (value: string[]) => value.join(","),
-    },
-  })
-  instructions: string[];
+  @OneToMany(
+    () => ExerciseInstruction,
+    (instruction) => instruction.exerciseId,
+    { cascade: true },
+  )
+  instructions: ExerciseInstruction[];
 
   @Column({ type: "varchar" })
   category: string;
 
-  @Column({
-    type: "text",
-    transformer: {
-      from: (value: string) => (value ? value.split(",") : []),
-      to: (value: string[]) => value.join(","),
-    },
-  })
-  images: string[];
+  @OneToMany(
+    () => ExerciseImage,
+    (image) => image.exerciseId,
+    { cascade: true },
+  )
+  images: ExerciseImage[];
 }
