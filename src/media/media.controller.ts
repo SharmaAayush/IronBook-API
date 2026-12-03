@@ -6,9 +6,9 @@ const DATA_DIR = join(process.cwd(), "data");
 
 @Controller("media")
 export class MediaController {
-  @Get("exercises/:imagePath")
-  getExerciseImage(@Param("imagePath") imagePath: string, @Res() res: any) {
-    const fullPath = join(DATA_DIR, imagePath);
+  @Get("exercises/{*imagePath}")
+  getExerciseImage(@Param("imagePath") imagePath: string | string[], @Res() res: any) {
+    const fullPath = join(DATA_DIR, Array.isArray(imagePath) ? imagePath.join("/") : imagePath);
 
     if (!existsSync(fullPath)) {
       throw new NotFoundException("Image not found");
