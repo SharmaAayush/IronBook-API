@@ -1,4 +1,11 @@
 import { DataSource } from "typeorm";
+import { Exercise } from "./database/entities/exercise.entity.js";
+import { ExercisePrimaryMuscle } from "./database/entities/exercise-primary-muscle.entity.js";
+import { ExerciseSecondaryMuscle } from "./database/entities/exercise-secondary-muscle.entity.js";
+import { ExerciseInstruction } from "./database/entities/exercise-instruction.entity.js";
+import { ExerciseImage } from "./database/entities/exercise-image.entity.js";
+import { config } from "dotenv";
+config();
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -7,7 +14,13 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  entities: [],
-  migrations: [],
+  entities: [
+    Exercise,
+    ExercisePrimaryMuscle,
+    ExerciseSecondaryMuscle,
+    ExerciseInstruction,
+    ExerciseImage,
+  ],
+  migrations: ["dist/database/migrations/*.js"],
   synchronize: false,
 });
