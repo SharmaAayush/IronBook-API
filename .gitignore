@@ -49,6 +49,9 @@ lerna-debug.log*
 .temp
 .tmp
 
+# Seed data (downloaded at runtime via pnpm run seed:download)
+/data
+
 # Runtime data
 pids
 *.pid
