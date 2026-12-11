@@ -4,6 +4,7 @@ import { ExercisePrimaryMuscle } from "./database/entities/exercise-primary-musc
 import { ExerciseSecondaryMuscle } from "./database/entities/exercise-secondary-muscle.entity.js";
 import { ExerciseInstruction } from "./database/entities/exercise-instruction.entity.js";
 import { ExerciseImage } from "./database/entities/exercise-image.entity.js";
+import { User } from "./database/entities/user.entity.js";
 import { config } from "dotenv";
 config();
 
@@ -20,6 +21,7 @@ export const AppDataSource = new DataSource({
     ExerciseSecondaryMuscle,
     ExerciseInstruction,
     ExerciseImage,
+    User,
   ],
   migrations: ["dist/database/migrations/*.js"],
   synchronize: false,
