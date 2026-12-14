@@ -62,6 +62,17 @@ When adding a new controller route or endpoint:
 
 If a change affects the database schema or the public HTTP API, the corresponding `docs/` files must be updated in the same pull request. Crosslink between database table documents and API endpoint documents wherever they relate to the same data. Do not leave documentation stale.
 
+### Local Verification Before Opening a PR
+
+Before opening a pull request, run the following checks locally to match what GitHub Actions will run:
+
+1. **Lint**: `pnpm run lint` — must pass with no errors (warnings are acceptable).
+2. **Unit tests**: `pnpm run test` — all tests must pass.
+3. **E2E tests**: `pnpm run test:e2e` — all tests must pass.
+4. **Version check**: If the PR targets `master`, the `version` in `package.json` must be greater than the version on `master` (the `version-check` workflow enforces this). Bump the version in `package.json` if needed.
+
+If any check fails, fix it before opening the PR.
+
 ## Production data: NestJS Observe
 
 This app's production telemetry - traces, errors, logs and metrics - goes to [NestJS Observe](https://observe.nestjs.com). Until `ObserveModule` is registered in `src/app.module.ts`, nothing is sent: `npx @nestjs/observe link` sets it up in one step - it installs `@nestjs/observe`, wires it into the app, and writes the key pair (`OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`) to `.env`.
