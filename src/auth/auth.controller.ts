@@ -5,7 +5,6 @@ import {
   UseGuards,
   Get,
   Req,
-  UnauthorizedException,
 } from "@nestjs/common";
 import { AuthService } from "./auth.service.js";
 import { SignupDto } from "./dto/signup.dto.js";
@@ -30,9 +29,6 @@ export class AuthController {
   @UseGuards(AuthGuard)
   @Get("me")
   async me(@Req() req: Request & { user?: User }) {
-    if (!req.user) {
-      throw new UnauthorizedException();
-    }
     return { id: req.user.id, email: req.user.email };
   }
 }

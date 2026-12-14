@@ -2,7 +2,6 @@ import {
   Injectable,
   UnauthorizedException,
   BadRequestException,
-  Logger,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
@@ -18,8 +17,6 @@ export interface TokenPayload {
 
 @Injectable()
 export class AuthService {
-  private readonly logger = new Logger(AuthService.name);
-
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
@@ -27,6 +24,9 @@ export class AuthService {
   ) {}
 
   async signup(email: string, password: string): Promise<User> {
+    this.validateEmail(email);
+    this.validatePassword(password);
+
     const enableSignups = this.configService.get<boolean>("ENABLE_SIGNUPS") ?? true;
     if (!enableSignups) {
       throw new BadRequestException("Signups are currently disabled");
@@ -48,6 +48,9 @@ export class AuthService {
   }
 
   async login(email: string, password: string): Promise<{ accessToken: string; user: User }> {
+    this.validateEmail(email);
+    this.validatePassword(password);
+
     const user = await this.userRepository.findOne({ where: { email } });
     if (!user) {
       throw new UnauthorizedException("Invalid email or password");
@@ -84,5 +87,17 @@ export class AuthService {
 
   async validateUser(userId: string): Promise<User | null> {
     return this.userRepository.findOne({ where: { id: userId } });
+  }
+
+  private validateEmail(email: string): void {
+    if (!email || !email.includes("@")) {
+      throw new BadRequestException("Invalid email address");
+    }
+  }
+
+  private validatePassword(password: string): void {
+    if (!password || password.length < 8) {
+      throw new BadRequestException("Password must be at least 8 characters");
+    }
   }
 }

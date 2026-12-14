@@ -15,6 +15,10 @@ vi.mock("bcrypt", () => ({
 }));
 
 vi.mock("jsonwebtoken", () => ({
+  default: {
+    sign: (...args: any[]) => mockSign(...args),
+    verify: (...args: any[]) => mockVerify(...args),
+  },
   sign: (...args: any[]) => mockSign(...args),
   verify: (...args: any[]) => mockVerify(...args),
 }));
