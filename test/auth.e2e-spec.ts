@@ -25,7 +25,7 @@ describe("AuthController (e2e)", () => {
     return request(app.getHttpServer())
       .post("/auth/signup")
       .send({ email: "test@example.com", password: "password123" })
-      .expect(200)
+      .expect(201)
       .expect((res) => {
         expect(res.body.id).toBeDefined();
         expect(res.body.email).toBe("test@example.com");
@@ -36,7 +36,7 @@ describe("AuthController (e2e)", () => {
     await request(app.getHttpServer())
       .post("/auth/signup")
       .send({ email: "test@example.com", password: "password123" })
-      .expect(200);
+      .expect(201);
 
     return request(app.getHttpServer())
       .post("/auth/signup")
@@ -48,7 +48,7 @@ describe("AuthController (e2e)", () => {
     await request(app.getHttpServer())
       .post("/auth/signup")
       .send({ email: "test@example.com", password: "password123" })
-      .expect(200);
+      .expect(201);
 
     return request(app.getHttpServer())
       .post("/auth/login")
@@ -71,7 +71,7 @@ describe("AuthController (e2e)", () => {
     await request(app.getHttpServer())
       .post("/auth/signup")
       .send({ email: "test@example.com", password: "password123" })
-      .expect(200);
+      .expect(201);
 
     const login = await request(app.getHttpServer())
       .post("/auth/login")

@@ -5,6 +5,7 @@ import {
   UseGuards,
   Get,
   Req,
+  HttpCode,
 } from "@nestjs/common";
 import { AuthService } from "./auth.service.js";
 import { SignupDto } from "./dto/signup.dto.js";
@@ -22,6 +23,7 @@ export class AuthController {
   }
 
   @Post("login")
+  @HttpCode(200)
   async login(@Body() dto: LoginDto) {
     return this.authService.login(dto.email, dto.password);
   }
