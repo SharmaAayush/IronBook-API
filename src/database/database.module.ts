@@ -6,6 +6,7 @@ import { ExercisePrimaryMuscle } from "./entities/exercise-primary-muscle.entity
 import { ExerciseSecondaryMuscle } from "./entities/exercise-secondary-muscle.entity.js";
 import { ExerciseInstruction } from "./entities/exercise-instruction.entity.js";
 import { ExerciseImage } from "./entities/exercise-image.entity.js";
+import { User } from "./entities/user.entity.js";
 
 const EXERCISE_ENTITIES = [
   Exercise,
@@ -14,6 +15,8 @@ const EXERCISE_ENTITIES = [
   ExerciseInstruction,
   ExerciseImage,
 ];
+
+const USER_ENTITIES = [User];
 
 @Module({
   imports: [
@@ -30,7 +33,7 @@ const EXERCISE_ENTITIES = [
             database: config.get<string>('TEST_DB_DATABASE') ?? ':memory:',
             synchronize: true,
             logging: false,
-            entities: EXERCISE_ENTITIES,
+            entities: [...EXERCISE_ENTITIES, ...USER_ENTITIES],
           };
         }
 
@@ -43,7 +46,7 @@ const EXERCISE_ENTITIES = [
           database: config.get<string>('DB_DATABASE'),
           synchronize: false,
           logging: false,
-          entities: EXERCISE_ENTITIES,
+          entities: [...EXERCISE_ENTITIES, ...USER_ENTITIES],
         };
       },
     }),
