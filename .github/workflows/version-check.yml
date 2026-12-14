@@ -1,0 +1,33 @@
+name: Version Check
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch master branch
+        run: git fetch origin master
+
+      - name: Compare package.json versions
+        id: version-check
+        run: |
+          MASTER_VERSION=$(git show origin/master:package.json | node -e "let d=[];process.stdin.on('data',c=>d.push(c));process.stdin.on('end',()=>console.log(JSON.parse(Buffer.concat(d).toString()).version))")
+          PR_VERSION=$(node -p "require('./package.json').version")
+          echo "Master version: $MASTER_VERSION"
+          echo "PR version: $PR_VERSION"
+          if [ "$PR_VERSION" = "$MASTER_VERSION" ]; then
+            echo "version_increased=false" >> $GITHUB_OUTPUT
+            echo "::error::Package version must be increased for PRs to master. Current: $PR_VERSION, Master: $MASTER_VERSION"
+          else
+            echo "version_increased=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Fail if version not increased
+        if: steps.version-check.outputs.version_increased == 'false'
+        run: exit 1
