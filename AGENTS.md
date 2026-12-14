@@ -31,6 +31,37 @@ In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by de
 
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
 
+## Keeping Documentation Current
+
+Whenever an agent creates a new database migration or a new API endpoint, the documentation files under `docs/` must be updated to match:
+
+### New Migration
+
+When adding a migration (e.g. via `pnpm run migration:generate`):
+
+1. Update `docs/database-structure/index.md`:
+   - Add the new table(s) to the **Tables** section.
+   - Update the **Entity Relationship Diagram** (Mermaid `erDiagram`) if relationships change.
+   - Update the **Connections** section if new foreign-key relationships are introduced.
+   - Add a row to the **Migrations** table with the migration file name and description.
+2. Create or update a per-table file under `docs/database-structure/` (e.g. `users.md`, `exercises.md`) with columns, types, nullability, constraints, entity link, migration link, connections, and related API documentation crosslinks.
+
+### New API Endpoint
+
+When adding a new controller route or endpoint:
+
+1. Update `docs/api-documentation/index.md` if adding a new resource section.
+2. Create or update a per-resource file under `docs/api-documentation/` (e.g. `auth.md`, `exercises.md`, `media.md`) documenting:
+   - HTTP method, path, request body/query parameters
+   - Response format (success and error), status codes
+   - Authentication and rate-limiting requirements
+   - cURL examples under **Example Usage**
+   - Crosslinks to the related database table(s) under `docs/database-structure/`
+
+### General Rule
+
+If a change affects the database schema or the public HTTP API, the corresponding `docs/` files must be updated in the same pull request. Crosslink between database table documents and API endpoint documents wherever they relate to the same data. Do not leave documentation stale.
+
 ## Production data: NestJS Observe
 
 This app's production telemetry - traces, errors, logs and metrics - goes to [NestJS Observe](https://observe.nestjs.com). Until `ObserveModule` is registered in `src/app.module.ts`, nothing is sent: `npx @nestjs/observe link` sets it up in one step - it installs `@nestjs/observe`, wires it into the app, and writes the key pair (`OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`) to `.env`.
